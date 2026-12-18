@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Plugin Updates",
+    "description": "Check updatable bundles in one place, pick a target version or skip each, then apply the selected updates in order."
+  }
+}
