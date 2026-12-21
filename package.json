@@ -1,6 +1,6 @@
 {
   "name": "@local/dsh-plugin-updates",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "private": true,
   "type": "module",
   "description": "Plugins page tab that lists updatable bundles, lets you pick each target version or skip a plugin, and applies the selected updates one by one.",

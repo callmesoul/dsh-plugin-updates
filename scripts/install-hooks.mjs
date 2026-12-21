@@ -7,15 +7,15 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
-const MARKER = 'dsh-plugin-updates release gate'
+const MARKER = 'dsh-plugin-updates release gate v2'
 
 const HOOK = `#!/bin/sh
 # ${MARKER}：推送前校验版本号与 CHANGELOG.md，由 npm run install:hooks 安装。
 repo_root=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
-script="$repo_root/dsh-plugin-updates/scripts/check-release.mjs"
+script="$repo_root/scripts/check-release.mjs"
 [ -f "$script" ] || exit 0
 
-# 仅当本次推送包含 dsh-plugin-updates/ 下的变更时才执行校验。
+# 仅当本次推送包含插件内容变更（release-state.json 为发布收尾记录，除外）时才执行校验。
 changed=0
 while read -r local_ref local_sha remote_ref remote_sha; do
   [ -z "$local_sha" ] && continue
@@ -24,7 +24,7 @@ while read -r local_ref local_sha remote_ref remote_sha; do
       changed=1
       ;;
     *)
-      if git diff --name-only "$remote_sha" "$local_sha" -- dsh-plugin-updates/ 2>/dev/null | grep -q .; then
+      if git diff --name-only "$remote_sha" "$local_sha" 2>/dev/null | grep -v '^release-state\.json$' | grep -q .; then
         changed=1
       fi
       ;;
