@@ -1,6 +1,6 @@
 {
   "name": "@local/dsh-plugin-updates",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "private": true,
   "type": "module",
   "description": "Plugins page tab that lists updatable bundles, lets you pick each target version or skip a plugin, and applies the selected updates one by one.",
@@ -11,6 +11,7 @@
     "./icon": "./icon.svg"
   },
   "scripts": {
+    "test": "node --test",
     "check:release": "node scripts/check-release.mjs",
     "release": "node scripts/release.mjs",
     "release:done": "node scripts/mark-released.mjs",
